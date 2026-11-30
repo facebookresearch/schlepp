@@ -35,6 +35,7 @@
   --fs-h4: 1.125rem;    /* 18px */
   --fs-h3: 1.5rem;      /* 24px */
   --fs-h2: 1.75rem;     /* 28px */
+  --fs-section: 2.25rem; /* 36px: section headings, one step above the 28px stat numbers */
   /* Two radii: surfaces and media, and small things (controls, labels, thumbnails). */
   --radius: 12px;
   --radius-sm: 6px;
@@ -46,6 +47,7 @@
   --space-5: 1.5rem;       /* 24px  heading block (heading + lead) to its content */
   --space-6: 2rem;         /* 32px  between blocks inside a section */
   --space-section: 4.5rem; /* 72px  between sections */
+  --space-chapter: 6rem;   /* 96px above each section heading */
   --panel-pad: 2rem;       /* the panel's and the masthead bar's inset */
   --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);   /* iOS sheet/spring-like ease-out */
   --colour-fade: background-color 0.4s var(--ease-apple), color 0.4s var(--ease-apple),
@@ -269,12 +271,37 @@ sup { font-size: 0.7em; line-height: 0; margin-left: 0.1em; }
 
 /* ─── content sections ─────────────────────────────────────────────── */
 
-.block { margin-top: var(--space-section); }
+.block { margin-top: var(--space-chapter); }
+
+/* A dark band across the sheet for the section that is the reason to visit (Explore).
+   It re-scopes the theme tokens, so everything inside takes its dark-palette colours. */
+.band-dark {
+  --sheet: #2a1f1a;
+  --fill: #3a2d26;
+  --ink: #efe6d8;
+  --muted: rgb(239 230 216 / 0.68);
+  --faint: rgb(239 230 216 / 0.14);
+  --subtle: rgb(239 230 216 / 0.3);
+  --wine: #d98a95;
+  --wine-fill: #8e2a38;
+  --copper: #cd7a45;
+  --on-ink: var(--sheet);
+  --shade: #fff;
+  --tint: rgb(255 255 255 / 0.06);
+  --media-bg: #1c1512;
+  margin-inline: calc(-1 * var(--panel-pad));
+  padding: var(--space-section) var(--panel-pad);
+  background: var(--sheet);
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  .band-dark { --sheet: #0e0a08; --fill: #1f1814; --media-bg: #000; }   /* darker than the dark sheet */
+}
 
 /* Section headings: heavy wine capitals. */
 h3 {
-  font-size: var(--fs-h2);
-  line-height: 1.2;
+  font-size: var(--fs-section);
+  line-height: 1.15;
   font-weight: 800;
   letter-spacing: 0.02em;   /* capitals need a little air */
   text-transform: uppercase;
@@ -489,6 +516,8 @@ tbody th { font-weight: 600; white-space: nowrap; }
   margin-top: var(--space-6);
 }
 .method-row p { margin: 0; color: var(--muted); }
+/* Alternate sides so consecutive rows don't repeat the same shape. */
+.method-row + .method-row > :first-child { order: 2; }
 .method-row img { display: block; width: 100%; border-radius: var(--radius); }
 .funnel-card { padding: var(--space-4); border-radius: var(--radius); background: var(--card); }
 .funnel { display: block; width: 100%; height: auto; overflow: visible; }
@@ -607,6 +636,43 @@ pre {
   font: var(--fs-sm)/1.6 var(--mono);
 }
 pre code { font-size: inherit; }
+/* A long example shows its first dozen lines until expanded. */
+.code-block.collapsed pre {
+  max-height: calc(var(--fs-sm) * 1.6 * 12 + var(--space-4));
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+/* The whole faded region is the button; its label sits in the middle of the fade. */
+.expand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 35%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.expand span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--faint);
+  border-radius: var(--radius-sm);
+  background: var(--sheet);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  transition: var(--colour-fade);
+}
+.expand:hover span, .expand:focus-visible span { color: var(--ink); border-color: var(--ink); }
+.expand svg { width: 0.9rem; height: 0.9rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .code-card p { color: var(--muted); font-size: var(--fs-md); margin: 0 0 var(--space-2); }
 .tok-kw { color: var(--wine); }
 .tok-fn { color: var(--copper); }
@@ -648,6 +714,31 @@ footer small {
   color: color-mix(in srgb, var(--footer-fg) 45%, transparent);
 }
 
+/* Trial: one rounded sheet per section, with the page colour showing in the gaps between them,
+   instead of one continuous sheet. A physical gap divides without any extra element. */
+.panel { background: none; padding: 0; }
+.panel > #overview {
+  padding: var(--space-5) var(--panel-pad) var(--space-6);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--sheet);
+}
+.panel > .block {
+  margin: var(--space-5) 0 0;
+  padding: var(--panel-pad);   /* the same inset on every side, so the heading sits as close to the top as the content to the edges */
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--sheet);
+}
+.panel > .deco-band { margin: var(--space-5) 0 0; }
+footer { margin-top: var(--space-5); border-radius: var(--radius) var(--radius) 0 0; }
+
+/* Boxes rise 24px and fade in the first time they come into view (set up by main.js). */
+.reveal-ready .panel > .block {
+  transition: opacity 0.9s var(--ease-apple), transform 0.9s var(--ease-apple);
+}
+.reveal-ready .panel > .block:not(.is-in) { opacity: 0; transform: translateY(24px); }
+@media print { .reveal-ready .panel > .block { opacity: 1 !important; transform: none !important; } }
+
 @media (max-width: 720px) {
   /* Under the wordmark the nav reads as text, so its first word lines up with the wordmark. */
   .masthead nav { width: 100%; gap: var(--space-5); }
@@ -655,6 +746,7 @@ footer small {
   nav a:not(.get):hover { background: none; text-decoration: underline; }
   nav a.get { margin-left: auto; }   /* the button keeps to the right edge, as on desktop */
   .hero, .method-row, .details-grid { grid-template-columns: 1fr; }
+  .method-row + .method-row > :first-child { order: 0; }   /* one column: text first in every row */
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .picker { grid-template-columns: 1fr 1fr; }
   .task-themes { grid-template-columns: 1fr 1fr; }
@@ -664,7 +756,7 @@ footer small {
 
 @media (max-width: 480px) {
   /* The white panel spans the full screen width; the header keeps the 16px inset on its own. */
-  :root { --panel-pad: 1rem; }
+  :root { --panel-pad: 1rem; --fs-section: 1.75rem; --space-chapter: 4.5rem; }
   /* On phones the sheet is the whole screen: no page colour at the sides or above it. */
   body { background: var(--sheet); }
   main { width: 100%; padding-top: 0; }

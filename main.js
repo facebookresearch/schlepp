@@ -50,6 +50,24 @@
     io.observe(el);
   }
 
+  // ─── section boxes rise in once, as they first come into view ────────
+  // Boxes already on screen are shown at once, and nothing is hidden at all without JS,
+  // with reduced motion, or when the page opens at an anchor (#details lands fully drawn).
+  if (!reducedMotion && !location.hash) {
+    const boxes = [...document.querySelectorAll(".panel > .block")];
+    const later = boxes.filter((b) => b.getBoundingClientRect().top >= innerHeight * 0.85);
+    boxes.forEach((b) => { if (!later.includes(b)) b.classList.add("is-in"); });
+    document.documentElement.classList.add("reveal-ready");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -15% 0px" });   // start once the box's top is well on screen, so the motion is seen
+    later.forEach((b) => io.observe(b));
+  }
+
   // The method walkthrough (preload="none" in the markup) starts once, the first time it is
   // mostly in view; after that the controls are the viewer's.
   const methodVideo = document.querySelector("video.method-video");
@@ -340,6 +358,22 @@
         btn.classList.remove("done");
         btn.innerHTML = `${copyIcon}<span>Copy</span>`;
       }, 1600);
+    });
+  });
+
+  // ─── long examples start collapsed ───────────────────────────────────
+  const caretIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  document.querySelectorAll(".code-card.collapsible .code-block").forEach((block) => {
+    block.classList.add("collapsed");
+    const btn = document.createElement("button");
+    btn.className = "expand";
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Expand the full code example");
+    btn.innerHTML = `<span>${caretIcon}Expand</span>`;
+    block.append(btn);
+    btn.addEventListener("click", () => {
+      block.classList.remove("collapsed");
+      btn.remove();
     });
   });
 })();

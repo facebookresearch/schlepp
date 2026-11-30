@@ -20,9 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Passion+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=43">
 <script src="truchet.js?v=21" defer></script>
-<script src="main.js?v=25" defer></script>
+<script src="main.js?v=30" defer></script>
 </head>
 <body>
 <main>
@@ -102,8 +102,8 @@
     </section>
 
     <!-- ─────────────────────────  TOUR  ───────────────────────── -->
-    <section id="tour" class="block">
-      <h3>Explore the data</h3>
+    <section id="tour" class="block band-dark">
+      <h3>Pixel-perfect annotations</h3>
       <p class="lead">For object interaction, details matter. That is why we provide high-resolution images with dense annotations across cameras.</p>
 
       <div class="viewer">
@@ -160,7 +160,7 @@
 
     <!-- ─────────────────────────  COMPARISON  ───────────────────────── -->
     <section id="dataset" class="block">
-      <h3>Comparison</h3>
+      <h3>Synthetic humans meet objects</h3>
       <p class="lead">
         Prior synthetic datasets tend to specialize either on human body motion or on
         rigid object dynamics. Schlepp covers the intersection, with sequences of people grasping,
@@ -192,27 +192,13 @@
     </section>
 
     <!-- ─────────────────────────  TASKS  ───────────────────────── -->
-    <section id="tasks" class="block">
-      <h3>Downstream tasks</h3>
-        <div class="task-themes">
-          <span class="task-theme">Motion</span>
-          <article class="task"><svg class="task-icon" viewBox="0 0 40 40" aria-hidden="true"><path class="ac trail" d="M3 33C9 30 13 23 20 22"/><path class="ac trail" d="M5 16C11 15 17 10 27 9"/><path class="ac trail" d="M12 37C20 36 27 32 33 29"/><circle class="dot" cx="20" cy="22" r="2.6"/><circle class="dot" cx="27" cy="9" r="2.6"/><circle class="dot" cx="33" cy="29" r="2.6"/></svg><h4>Point tracking</h4><strong>~20K 3D tracks per sequence</strong><p>Labelled as body, clothing, carried object, or scene, with visibility per camera.</p></article>
-          <article class="task"><svg class="task-icon" viewBox="0 0 40 40" aria-hidden="true"><path class="ac" d="M4 11C13 5 24 5 33 10M29.4 6.6L33 10L28.4 11.6"/><path class="ac" d="M3 21C12 15 25 15 35 20M31.4 16.6L35 20L30.4 21.6"/><path class="ac" d="M4 31C13 25 24 25 33 30M29.4 26.6L33 30L28.4 31.6"/></svg><h4>Optical flow</h4><strong>Forward and backward</strong><p>At full RGB resolution, with occlusion masks from depth.</p></article>
-          <span class="task-theme">Geometry</span>
-          <article class="task"><svg class="task-icon" viewBox="0 0 40 40" aria-hidden="true"><g class="layers"><path d="M20 4.5L34.5 12.5L20 20.5L5.5 12.5Z"/><path d="M5.5 18.5L20 26.5L34.5 18.5"/><path d="M5.5 24.5L20 32.5L34.5 24.5"/></g></svg><h4>Monocular depth</h4><strong>Metric depth in metres</strong><p>Furnished indoor scenes with people carrying objects; invalid pixels such as windows are masked.</p></article>
-          <article class="task"><svg class="task-icon" viewBox="0 0 40 40" aria-hidden="true"><path class="ac fill" d="M27 8L36 13V31L27 26Z"/><path d="M5 21L27 8M5 21L36 13M5 21L36 31M5 21L27 26"/><circle class="dot" cx="5" cy="21" r="2.2"/></svg><h4>Camera pose estimation</h4><strong>Six synchronized cameras</strong><p>Three exocentric and three egocentric, with full intrinsics and extrinsics at metric scale.</p></article>
-          <span class="task-theme">Bodies and objects</span>
-          <article class="task"><svg class="task-icon" viewBox="0 0 40 40" aria-hidden="true"><g class="figure"><circle cx="20" cy="6.3" r="4.1"/><rect x="15.3" y="12.2" width="9.4" height="13.6" rx="3.6"/><path class="limbs" d="M16.6 14.6L10.6 25.6M23.4 14.6L29.4 25.6M17.9 24L16.4 36.6M22.1 24L23.6 36.6"/></g></svg><h4>Human pose and shape</h4><strong>MHR parameters per actor</strong><p>Several actors per scene, often occluding each other and the furniture.</p></article>
-          <article class="task"><svg class="task-icon" viewBox="0 0 40 40" aria-hidden="true"><g class="boxes"><polygon points="12.4,19.7 18.7,23.3 18.7,12.0 12.4,8.3"/><polygon points="23.3,20.7 18.7,23.3 18.7,12.0 23.3,9.3"/><polygon points="17.0,5.7 23.3,9.3 18.7,12.0 12.4,8.3"/><polygon points="20.4,28.7 30.2,34.3 30.2,29.0 20.4,23.3"/><polygon points="36.0,31.0 30.2,34.3 30.2,29.0 36.0,25.7"/><polygon points="26.2,20.0 36.0,25.7 30.2,29.0 20.4,23.3"/><polygon points="4.0,30.8 8.3,33.3 8.3,28.3 4.0,25.8"/><polygon points="12.6,30.8 8.3,33.3 8.3,28.3 12.6,25.8"/><polygon points="8.3,23.3 12.6,25.8 8.3,28.3 4.0,25.8"/></g></svg><h4>3D object detection</h4><strong>Bounding boxes with categories</strong><p>Fully annotated scenes, where carried objects move every frame.</p></article>
-        </div>
-      </section>
 
     <div class="deco deco-band"><truchet-pattern crawl="250" cols="16" rows="2" arcs="6" ratio="0.3"
       colors="var(--wine) var(--gold) var(--copper)"></truchet-pattern></div>
 
     <!-- ─────────────────────────  METHOD  ───────────────────────── -->
     <section id="method" class="block">
-      <h3>How it was built</h3>
+      <h3>Learning motion from videos</h3>
       <p class="lead">Schlepp was created by distilling motion from video models. The generated videos are set in existing 3D scenes where we replicate and align the motion.</p>
 
       <video class="method-video" controls muted loop playsinline webkit-playsinline preload="none" poster="assets/method_poster.jpg"
@@ -268,46 +254,24 @@
       </div>
     </section>
 
-    <!-- ─────────────────────────  CAMERAS  ───────────────────────── -->
-    <section id="details" class="block">
-      <h3>Details</h3>
-      <div class="details-grid">
-        <div>
-          <h4>Cameras</h4>
-          <div class="table-wrap">
-          <table class="cams-table">
-            <thead><tr><th>Name</th><th>Resolution</th><th>Distortion</th></tr></thead>
-            <tbody>
-              <tr><td><code>static</code></td>      <td>1920 × 1080</td><td>pinhole</td></tr>
-              <tr><td><code>body_follow</code></td> <td>1920 × 1080</td><td>pinhole</td></tr>
-              <tr><td><code>object_orbit</code></td><td>1920 × 1080</td><td>pinhole</td></tr>
-              <tr><td><code>aria_rgb</code></td>    <td>2016 × 1512</td><td>KB4</td></tr>
-              <tr><td><code>aria_slamL</code></td>  <td>512 × 512</td>  <td>KB4</td></tr>
-              <tr><td><code>aria_slamR</code></td>  <td>512 × 512</td>  <td>KB4</td></tr>
-            </tbody>
-          </table>
+    <section id="tasks" class="block">
+      <h3>One dataset, six tasks</h3>
+        <div class="task-themes">
+          <span class="task-theme">Motion</span>
+          <article class="task"><svg class="task-icon" viewBox="0 0 40 40" aria-hidden="true"><path class="ac trail" d="M3 33C9 30 13 23 20 22"/><path class="ac trail" d="M5 16C11 15 17 10 27 9"/><path class="ac trail" d="M12 37C20 36 27 32 33 29"/><circle class="dot" cx="20" cy="22" r="2.6"/><circle class="dot" cx="27" cy="9" r="2.6"/><circle class="dot" cx="33" cy="29" r="2.6"/></svg><h4>Point tracking</h4><strong>~20K 3D tracks per sequence</strong><p>Labelled as body, clothing, carried object, or scene, with visibility per camera.</p></article>
+          <article class="task"><svg class="task-icon" viewBox="0 0 40 40" aria-hidden="true"><path class="ac" d="M4 11C13 5 24 5 33 10M29.4 6.6L33 10L28.4 11.6"/><path class="ac" d="M3 21C12 15 25 15 35 20M31.4 16.6L35 20L30.4 21.6"/><path class="ac" d="M4 31C13 25 24 25 33 30M29.4 26.6L33 30L28.4 31.6"/></svg><h4>Optical flow</h4><strong>Forward and backward</strong><p>At full RGB resolution, with occlusion masks from depth.</p></article>
+          <span class="task-theme">Geometry</span>
+          <article class="task"><svg class="task-icon" viewBox="0 0 40 40" aria-hidden="true"><g class="layers"><path d="M20 4.5L34.5 12.5L20 20.5L5.5 12.5Z"/><path d="M5.5 18.5L20 26.5L34.5 18.5"/><path d="M5.5 24.5L20 32.5L34.5 24.5"/></g></svg><h4>Monocular depth</h4><strong>Metric depth in metres</strong><p>Furnished indoor scenes with people carrying objects; invalid pixels such as windows are masked.</p></article>
+          <article class="task"><svg class="task-icon" viewBox="0 0 40 40" aria-hidden="true"><path class="ac fill" d="M27 8L36 13V31L27 26Z"/><path d="M5 21L27 8M5 21L36 13M5 21L36 31M5 21L27 26"/><circle class="dot" cx="5" cy="21" r="2.2"/></svg><h4>Camera pose estimation</h4><strong>Six synchronized cameras</strong><p>Three exocentric and three egocentric, with full intrinsics and extrinsics at metric scale.</p></article>
+          <span class="task-theme">Bodies and objects</span>
+          <article class="task"><svg class="task-icon" viewBox="0 0 40 40" aria-hidden="true"><g class="figure"><circle cx="20" cy="6.3" r="4.1"/><rect x="15.3" y="12.2" width="9.4" height="13.6" rx="3.6"/><path class="limbs" d="M16.6 14.6L10.6 25.6M23.4 14.6L29.4 25.6M17.9 24L16.4 36.6M22.1 24L23.6 36.6"/></g></svg><h4>Human pose and shape</h4><strong>MHR parameters per actor</strong><p>Several actors per scene, often occluding each other and the furniture.</p></article>
+          <article class="task"><svg class="task-icon" viewBox="0 0 40 40" aria-hidden="true"><g class="boxes"><polygon points="12.4,19.7 18.7,23.3 18.7,12.0 12.4,8.3"/><polygon points="23.3,20.7 18.7,23.3 18.7,12.0 23.3,9.3"/><polygon points="17.0,5.7 23.3,9.3 18.7,12.0 12.4,8.3"/><polygon points="20.4,28.7 30.2,34.3 30.2,29.0 20.4,23.3"/><polygon points="36.0,31.0 30.2,34.3 30.2,29.0 36.0,25.7"/><polygon points="26.2,20.0 36.0,25.7 30.2,29.0 20.4,23.3"/><polygon points="4.0,30.8 8.3,33.3 8.3,28.3 4.0,25.8"/><polygon points="12.6,30.8 8.3,33.3 8.3,28.3 12.6,25.8"/><polygon points="8.3,23.3 12.6,25.8 8.3,28.3 4.0,25.8"/></g></svg><h4>3D object detection</h4><strong>Bounding boxes with categories</strong><p>Fully annotated scenes, where carried objects move every frame.</p></article>
         </div>
-        </div>
-        <div>
-          <h4>Sequences</h4>
-          <ul class="facts">
-            <li>15,614 sequences.</li>
-            <li>Mostly 130 to 144 frames at 30 fps (mean 140).</li>
-            <li>20.3 hours in total.</li>
-          </ul>
-          <h4>Conventions</h4>
-          <ul class="facts">
-            <li>World: <strong>Z-up</strong>, right-handed, metres.</li>
-            <li>Camera: <strong>OpenCV</strong>; X right, Y down, Z forward.</li>
-            <li>Quaternions: <code>[x, y, z, w]</code>.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+      </section>
 
     <!-- ─────────────────────────  GET  ───────────────────────── -->
     <section id="get" class="block">
-      <h3>Get the data</h3>
+      <h3>Quick start</h3>
 
       <div class="code-card">
         <div class="code-head"><h4>Download</h4><span>Hugging Face · <a href="https://huggingface.co/datasets/facebook/schlepp"><code>facebook/schlepp</code></a></span></div>
@@ -355,7 +319,7 @@
         <p>Then, pull the code and install the dependencies. To interface with the dataset, you'll need to unpack the chunks first.</p>
       </div>
 
-      <div class="code-card">
+      <div class="code-card collapsible">
         <div class="code-head"><h4>Use the dataset</h4><span>GitHub · <a href="https://github.com/facebookresearch/schlepp"><code>facebookresearch/schlepp</code></a></span></div>
 <pre><code><span class="tok-kw">from</span> torch.utils.data <span class="tok-kw">import</span> <span class="tok-cls">DataLoader</span>
 <span class="tok-kw">from</span> schlepp <span class="tok-kw">import</span> <span class="tok-cls">SchleppDataset</span>
@@ -385,6 +349,43 @@ loader = <span class="tok-cls">DataLoader</span>(ds, batch_size=<span class="tok
 <span class="tok-kw">for</span> rgbs, trajs, visibs <span class="tok-kw">in</span> loader:
     ...   <span class="tok-com"># train your point tracker</span></code></pre>
         <p>Example code to train a point tracker. We provide a <code>Dataset</code> class for Schlepp, which gets you quickly up and running. See the <code>README</code> for full recipes for flow, depth, pose, MHR, and OBB tasks, plus the bundled evaluation and visualisation tools.</p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────  CAMERAS  ───────────────────────── -->
+    <section id="details" class="block">
+      <h3>Specifications</h3>
+      <div class="details-grid">
+        <div>
+          <h4>Cameras</h4>
+          <div class="table-wrap">
+          <table class="cams-table">
+            <thead><tr><th>Name</th><th>Resolution</th><th>Distortion</th></tr></thead>
+            <tbody>
+              <tr><td><code>static</code></td>      <td>1920 × 1080</td><td>pinhole</td></tr>
+              <tr><td><code>body_follow</code></td> <td>1920 × 1080</td><td>pinhole</td></tr>
+              <tr><td><code>object_orbit</code></td><td>1920 × 1080</td><td>pinhole</td></tr>
+              <tr><td><code>aria_rgb</code></td>    <td>2016 × 1512</td><td>KB4</td></tr>
+              <tr><td><code>aria_slamL</code></td>  <td>512 × 512</td>  <td>KB4</td></tr>
+              <tr><td><code>aria_slamR</code></td>  <td>512 × 512</td>  <td>KB4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+        <div>
+          <h4>Sequences</h4>
+          <ul class="facts">
+            <li>15,614 sequences.</li>
+            <li>Mostly 130 to 144 frames at 30 fps (mean 140).</li>
+            <li>20.3 hours in total.</li>
+          </ul>
+          <h4>Conventions</h4>
+          <ul class="facts">
+            <li>World: <strong>Z-up</strong>, right-handed, metres.</li>
+            <li>Camera: <strong>OpenCV</strong>; X right, Y down, Z forward.</li>
+            <li>Quaternions: <code>[x, y, z, w]</code>.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
